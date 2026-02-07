@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+option csharp_namespace = "gRPC_Demo.Protos";
+
+import "google/protobuf/empty.proto";
+import "google/api/annotations.proto";
+
+package todo;
+
+service TodoService {
+  rpc CreateTodo (CreateTodoRequest) returns (TodoItem) {
+    option (google.api.http) = {
+      post: "/v1/todos"
+      body: "*"
+    };
+  };
+
+  rpc GetTodo (TodoId) returns (TodoItem) {
+    option (google.api.http) = {
+      get: "/v1/todos/{id}"
+    };
+  };
+
+  rpc UpdateTodo (UpdateTodoRequest) returns (TodoItem) {
+    option (google.api.http) = {
+      put: "/v1/todos/{id}"
+      body: "*"
+    };
+  };
+
+  rpc DeleteTodo (TodoId) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/todos/{id}"
+    };
+  };
+
+  rpc GetAllTodos (google.protobuf.Empty) returns (GetAllTodosResponse) {
+    option (google.api.http) = {
+      get: "/v1/todos"
+    };
+  };
+}
+
+
+message TodoItem {
+  int32 id = 1;
+  string title = 2;
+  string description = 3;
+}
+
+message CreateTodoRequest {
+  string title = 1;
+  string description = 2;
+}
+
+message TodoId {
+  int32 id = 1;
+}
+
+message UpdateTodoRequest {
+  int32 id = 1;
+  string title = 2;
+  string description = 3;
+}
+
+message GetAllTodosResponse {
+  repeated TodoItem todos = 1;
+}
